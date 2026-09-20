@@ -41,6 +41,9 @@ return {
 				-- Stack Laravel Development
 				"intelephense",
 				"laravel_ls",
+				-- Docker lsp
+				-- "dockerls",
+				-- "docker_compose_languge_service",
 			},
 		})
 
