@@ -321,6 +321,8 @@ return {
 				preferences = {
 					includeCompletionsForModuleExports = true,
 					includeCompletionsForImportStatements = true,
+					importModuleSpecifierPreference = "non-relative",
+					importModuleSpecifierEnding = "minimal",
 				},
 			},
 			settings = {
@@ -329,6 +331,10 @@ return {
 						includeInlayParameterNameHints = "all",
 						includeInlayVariableTypeHints = true,
 						includeInlayFunctionParameterTypeHints = true,
+					},
+					preferences = {
+						importModuleSpecifierPreference = "non-relative",
+						importModuleSpecifierEnding = "minimal",
 					},
 				},
 				javascript = {
