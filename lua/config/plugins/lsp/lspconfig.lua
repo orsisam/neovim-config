@@ -154,7 +154,7 @@ return {
 		})
 
 		-- Intelphense (php 8.5 & Laravel 13)
-		vim.lsp.config("intelphense", {
+		vim.lsp.config("intelephense", {
 			filetypes = { "php", "blade" },
 			root_markers = { "composer.json", ".git", "package.json" },
 			settings = {
@@ -283,21 +283,21 @@ return {
 		})
 
 		-- emmet_ls
-		vim.lsp.config("emmet_ls", {
-			filetypes = {
-				"html",
-				"typescriptreact",
-				"javascriptreact",
-				"css",
-				"sass",
-				"scss",
-				"less",
-				"svelte",
-				-- tambahan untuk blade & vue
-				"blade",
-				"vue",
-			},
-		})
+		-- vim.lsp.config("emmet_ls", {
+		-- 	filetypes = {
+		-- 		"html",
+		-- 		"typescriptreact",
+		-- 		"javascriptreact",
+		-- 		"css",
+		-- 		"sass",
+		-- 		"scss",
+		-- 		"less",
+		-- 		"svelte",
+		-- 		-- tambahan untuk blade & vue
+		-- 		"blade",
+		-- 		"vue",
+		-- 	},
+		-- })
 
 		-- ts_ls (TypeScript/JavaScript)
 		vim.lsp.config("ts_ls", {
@@ -429,10 +429,10 @@ return {
 			"lua_ls",
 			"cssls",
 			"emmet_language_server",
-			"emmet_ls",
+			-- "emmet_ls",
 			"ts_ls",
 			"gopls",
-			"rust_analyzer",
+			-- "rust_analyzer",
 			"astro",
 			"tailwindcss",
 			"marksman",
