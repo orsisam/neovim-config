@@ -80,7 +80,7 @@ vim.opt.hlsearch = true
 --
 -- vim.opt.mouse = "a"
 vim.g.editorconfig = true
-
+--
 -- Auto-reload files changed externally (e.g., by Vibecoding process)
 vim.opt.autoread = true
 

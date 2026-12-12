@@ -41,6 +41,7 @@ return {
 				php = { "pint" },
 				dart = { "dart_format" },
 				blade = { "blade-fomatter" },
+				rust = { "rustfmt", lsp_format = "fallback" },
 				-- python = { "black" },
 			},
 			format_on_save = function(bufnr)

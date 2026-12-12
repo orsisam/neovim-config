@@ -26,36 +26,57 @@ return {
 				-- Act like "gd" keymap but it opens on other tab
 				opts.desc = "Show LSP definitions on new nvim tab"
 				vim.keymap.set("n", "<leader>gdt", function()
-					local params = vim.lsp.util.make_position_params(0, "utf-8")
-					local clients = vim.lsp.get_clients({ bufnr = 0 })
-					if #clients == 0 then
+					-- local params = vim.lsp.util.make_position_params(0, "utf-8")
+					-- local clients = vim.lsp.get_clients({ bufnr = 0 })
+					-- if #clients == 0 then
+					-- 	vim.notify("No LSP client attached", vim.log.levels.WARN)
+					-- 	return
+					-- end
+					--
+					-- clients[1]:request("textDocument/definition", params, function(err, result, ctx)
+					-- 	if err then
+					-- 		vim.notify("Error: " .. err.message, vim.log.levels.ERROR)
+					-- 		return
+					-- 	end
+					-- 	if not result or #result == 0 then
+					-- 		vim.notify("No definition found", vim.log.levels.INFO)
+					-- 		return
+					-- 	end
+					--
+					-- 	local location = result[1]
+					-- 	local uri = location.uri or location.targetUri
+					-- 	local range = location.range or location.targewtRange
+					--
+					-- 	if uri then
+					-- 		local filepath = vim.uri_to_fname(uri)
+					-- 		vim.cmd("tabedit " .. vim.fn.fnameescape(filepath))
+					-- 		if range then
+					-- 			local line = range.start.line + 1
+					-- 			local col = range.start.character + 1
+					-- 			vim.api.nvim_win_set_cursor(0, { line, col })
+					-- 		end
+					-- 	end
+					local client = vim.lsp.get_clients({ bufnr = 0 })[1]
+					if not client then
 						vim.notify("No LSP client attached", vim.log.levels.WARN)
 						return
 					end
 
-					clients[1]:request("textDocument/definition", params, function(err, result, ctx)
+					local params = vim.lsp.util.make_position_params(0, client.offset_encoding)
+					client:request("textDocument/definition", params, function(err, result)
 						if err then
 							vim.notify("Error: " .. err.message, vim.log.levels.ERROR)
 							return
 						end
-						if not result or #result == 0 then
+						if not result or vim.tbl_isempty(result) then
 							vim.notify("No definition found", vim.log.levels.INFO)
 							return
 						end
 
-						local location = result[1]
-						local uri = location.uri or location.targetUri
-						local range = location.range or location.targewtRange
-
-						if uri then
-							local filepath = vim.uri_to_fname(uri)
-							vim.cmd("tabedit " .. vim.fn.fnameescape(filepath))
-							if range then
-								local line = range.start.line + 1
-								local col = range.start.character + 1
-								vim.api.nvim_win_set_cursor(0, { line, col })
-							end
-						end
+						local location = vim.islist(result) and result[1] or result
+						-- vim.cmd("tabnew")
+						vim.cmd("tab split")
+						vim.lsp.util.show_document(location, client.offset_encoding, { focus = true })
 					end, 0)
 				end, opts)
 
@@ -227,9 +248,22 @@ return {
 					},
 					files = {
 						maxSize = 8000000,
+						associations = { "*.php", "*.phtml" },
+						exclude = {
+							"**/.git/**",
+							"**/.svn/**",
+							"**/.hg/**",
+							"**/CVS/**",
+							"**/.DS_Store/**",
+							"**/node_modules/**",
+							"**/browser_components/**",
+							"**/vendor/**/{Tests,tests}/**",
+							"**/.history/**",
+							"**/vendor/**/vendor/**",
+						},
 					},
 					completion = {
-						fullyQualifyGlobalConstantsAndFunctions = false,
+						fullyQualifyGlobalConstantsAndFunctions = true,
 						includeCompletionsForImportStatements = true,
 					},
 					diagnostics = {
@@ -240,9 +274,9 @@ return {
 		})
 
 		-- Laravel Language Server
-		vim.lsp.config("laravel-ls", {
+		vim.lsp.config("laravel_ls", {
 			filetypes = { "php", "blade" },
-			cmd = { "laravel-ls" },
+			cmd = { "laravel_ls" },
 			root_markers = { "artisan" },
 		})
 
@@ -402,6 +436,11 @@ return {
 				"vue",
 				"astro",
 				"blade",
+			},
+			settings = {
+				tailwindCSS = {
+					classFunctions = { "cva", "cx", "cn", "clsx" },
+				},
 			},
 			init_options = {
 				userLanguages = {

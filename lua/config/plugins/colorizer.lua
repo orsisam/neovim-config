@@ -39,6 +39,7 @@ return {
 					"astro",
 					"blade",
 					"php",
+					"tsx",
 
 					toml = {
 						parsers = {
