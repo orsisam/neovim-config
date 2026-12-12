@@ -2,7 +2,7 @@ return {
 	"marcinjahn/gemini-cli.nvim",
 	cmd = "Gemini",
 	dependencies = {
-		"folke/snack.nvim",
+		"folke/snacks.nvim",
 	},
 	keys = {
 		{ "<leader>gc", "<cmd>Gemini toggle<cr>", desc = "Toggle Gemini CLI", mode = { "n", "t" } },
