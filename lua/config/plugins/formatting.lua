@@ -40,7 +40,7 @@ return {
 				markdown = { "mdformat", "markdownlint-cli2", "markdown-toc" },
 				php = { "pint" },
 				dart = { "dart_format" },
-				blade = { "blade-fomatter" },
+				blade = { "blade-formatter" },
 				rust = { "rustfmt", lsp_format = "fallback" },
 				-- python = { "black" },
 			},

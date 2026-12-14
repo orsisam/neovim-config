@@ -106,3 +106,13 @@ vim.api.nvim_create_autocmd("FileChangedShellPost", {
 		vim.notify("File reloaded: " .. filename, vim.log.levels.INFO)
 	end,
 })
+
+-- Untuk mengenali file blade php
+vim.filetype.add({
+	extension = {
+		["blade.php"] = "blade",
+	},
+	pattern = {
+		[".*%.blade%.php"] = { "blade", { priority = 10 } },
+	},
+})
