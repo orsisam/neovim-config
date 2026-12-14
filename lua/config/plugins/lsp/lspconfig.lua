@@ -123,6 +123,7 @@ return {
 			[vim.diagnostic.severity.HINT] = "󰠠 ",
 			[vim.diagnostic.severity.INFO] = " ",
 		}
+
 		-- update diagnostic config function
 		vim.diagnostic.config({
 			signs = { text = signs },
@@ -147,6 +148,11 @@ return {
 		local capabilities = vim.lsp.protocol.make_client_capabilities()
 		-- blink cmp
 		capabilities = require("blink.cmp").get_lsp_capabilities(capabilities)
+		capabilities.workspace = {
+			didChangeWathcedFiles = {
+				dynamicRegistration = true,
+			},
+		}
 
 		-- Global LSP settings (applied to all servers)
 		vim.lsp.config("*", {
@@ -478,6 +484,29 @@ return {
 			"intelephense", -- Aktifkan PHP
 			"volar", -- Aktifkan Vue
 			"laravel-ls",
+		})
+
+		-- Tell LSP automatically when new file was created manually or by artisan command in Neovim
+		vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "TermClose", "BufNewFile", "BufWritePost" }, {
+			group = vim.api.nvim_create_augroup("LspAutoRefreshFiles", { clear = true }),
+			callback = function(ev)
+				vim.cmd("checktime")
+				-- Kirim sunyal file baru/berubah ke Intelphense secara eksplisit untuk file PHP/Blade
+				local filepath = vim.api.nvim_buf_get_name(ev.buf)
+				if filepath ~= "" and (filepath:match("%.php$L") or filepath:match("%.blade%.php$")) then
+					local clients = vim.lsp.get_clients({ bufnr = ev.buf, name = "intelephense" })
+					for _, client in ipairs(clients) do
+						client:notify("workspace/didChangeWatchedFiles", {
+							changes = {
+								{
+									uri = vim.uri.uri_from_fname(filepath),
+									type = 1, --1 = Created, 2 = Changed
+								},
+							},
+						})
+					end
+				end
+			end,
 		})
 	end,
 }
