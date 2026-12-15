@@ -25,14 +25,15 @@ return {
 				},
 			},
 			formatters_by_ft = {
-				javascript = { "biome-check" },
-				typescript = { "biome-check" },
-				javascriptreact = { "biome-check" },
-				typescriptreact = { "biome-check" },
-				css = { "biome-check" },
+				javascript = { "biome" },
+				typescript = { "biome" },
+				javascriptreact = { "biome" },
+				typescriptreact = { "biome" },
+				css = { "prettier" },
 				html = { "prettier" },
 				svelte = { "prettier" },
-				json = { "biome-check" },
+				json = { "biome" },
+				jsonc = { "biome" },
 				yaml = { "prettier" },
 				graphql = { "prettier" },
 				liquid = { "prettier" },
@@ -65,6 +66,10 @@ return {
 				}
 			end,
 		})
+
+		conform.formatters.biome = {
+			require_cwd = false,
+		}
 
 		-- Configure individual formatters
 		conform.formatters.prettier = {
